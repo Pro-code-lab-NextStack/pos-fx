@@ -51,6 +51,24 @@ public class VendorManagementFormController {
                         v.getAddress(),
                         btn
                 ));
+                btn.setOnAction((event->{
+                    Alert alert=new Alert(Alert.AlertType.CONFIRMATION,"Are you sure",
+                            ButtonType.YES,ButtonType.NO);
+                    alert.showAndWait();
+                    if (alert.getResult()==ButtonType.YES){
+                        try {
+                            boolean isDeleted=vendorBo.delete(v.getId());
+                            if (isDeleted){
+                                new Alert(Alert.AlertType.INFORMATION,"Vendor Deleted").show();
+                                setTableData();
+                            }
+                        } catch (SQLException e) {
+                            throw new RuntimeException(e);
+                        } catch (ClassNotFoundException e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+                }));
 
             }
             tblVendor.setItems(vendorTms);
