@@ -21,7 +21,7 @@
       <Separator layoutX="13.0" layoutY="52.0" prefHeight="7.0" prefWidth="457.0" style="-fx-background-color: #192a56;" />
       <TextField fx:id="txtName" layoutX="24.0" layoutY="70.0" prefHeight="26.0" prefWidth="129.0" promptText="Name" />
       <TextField fx:id="txtContactNumber" layoutX="167.0" layoutY="70.0" prefHeight="26.0" prefWidth="129.0" promptText="Contact Number" />
-      <TableView fx:id="tblAddress" layoutX="7.0" layoutY="153.0" prefHeight="244.0" prefWidth="457.0">
+      <TableView fx:id="tblVendor" layoutX="7.0" layoutY="153.0" prefHeight="244.0" prefWidth="457.0">
          <columns>
             <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
             <TableColumn fx:id="colName" prefWidth="110.0" text="Name" />

@@ -4,24 +4,61 @@ import com.pcl.pos.bo.SuperBo;
 import com.pcl.pos.bo.custom.VendorBo;
 import com.pcl.pos.bo.custom.impl.VendorBoImpl;
 import com.pcl.pos.dto.request.VendorRequestDto;
+import com.pcl.pos.dto.response.VendorResponseDto;
+import com.pcl.pos.view.tm.VendorTm;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 
 import java.sql.SQLException;
+import java.util.List;
 
 public class VendorManagementFormController {
     public AnchorPane context;
     public TextField txtName;
     public TextField txtContactNumber;
-    public TableView tblAddress;
-    public TableColumn colId;
-    public TableColumn colName;
-    public TableColumn colAddress;
-    public TableColumn colOption;
+    public TableView<VendorTm> tblVendor;
+    public TableColumn <VendorTm,String>colId;
+    public TableColumn <VendorTm,String>colName;
+    public TableColumn <VendorTm,String>colAddress;
+    public TableColumn<VendorTm,Button> colOption;
     public Button btnSave;
     public TextField txtAddress;
     VendorBo vendorBo=new VendorBoImpl();
+
+    public void initialize(){
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        colAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
+        colOption.setCellValueFactory(new PropertyValueFactory<>("btn"));
+        setTableData();
+    }
+
+    private void setTableData() {
+        try {
+            System.out.println("set table data()");
+            List<VendorResponseDto> dtoList = vendorBo.getAll();
+            ObservableList<VendorTm> vendorTms= FXCollections.observableArrayList();
+            for (VendorResponseDto v:dtoList){
+
+                Button btn=new Button("Delete");
+                vendorTms.add(new VendorTm(
+                        v.getId(),
+                        v.getName(),
+                        v.getAddress(),
+                        btn
+                ));
+
+            }
+            tblVendor.setItems(vendorTms);
+
+        }catch (SQLException|ClassNotFoundException e){
+            e.printStackTrace();
+        }
+    }
 
     public void saveOnAction(ActionEvent actionEvent) {
         try {
@@ -31,6 +68,7 @@ public class VendorManagementFormController {
                         ,txtContactNumber.getText()
                         ,txtAddress.getText()));
                if (isSaved){
+                   setTableData();
                    new Alert(Alert.AlertType.INFORMATION,"Vendor Saved "+txtName.getText());
                }
             }else {

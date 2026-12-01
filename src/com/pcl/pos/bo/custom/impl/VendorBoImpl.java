@@ -58,14 +58,14 @@ public class VendorBoImpl implements VendorBo {
         List<Vendor> vendorList=vendorDao.findAll();
         List<VendorResponseDto> vendorResponseDtos=new ArrayList<>();
         for (Vendor selectedVendor:vendorList){
-            new VendorResponseDto(
+            vendorResponseDtos.add(new VendorResponseDto(
                     selectedVendor.getId(),
                     selectedVendor.getName(),
                     selectedVendor.getPhone(),
                     selectedVendor.getAddress(),
                     200,
                     "Data recived"
-            );
+            ));
         }
         return vendorResponseDtos;
     }
