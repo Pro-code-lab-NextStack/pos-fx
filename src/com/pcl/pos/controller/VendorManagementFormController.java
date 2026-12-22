@@ -27,6 +27,7 @@ public class VendorManagementFormController {
     public TableColumn<VendorTm,Button> colOption;
     public Button btnSave;
     public TextField txtAddress;
+    public Label lblId;
     VendorBo vendorBo=new VendorBoImpl();
 
     public void initialize(){
@@ -34,12 +35,34 @@ public class VendorManagementFormController {
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
         colOption.setCellValueFactory(new PropertyValueFactory<>("btn"));
+
         setTableData();
+
+        tblVendor.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldValue, newValue) -> {
+
+
+
+                    if (newValue != null) {
+                        setData(newValue);
+                    }
+                }
+        );
+    }
+
+    private void setData(VendorTm newValue) {
+
+        lblId.setText(newValue.getId());
+        txtName.setText(newValue.getName());
+        txtAddress.setText(newValue.getAddress());
+        txtContactNumber.setText(newValue.getContact());
+        btnSave.setText("Update Vendor");
+
     }
 
     private void setTableData() {
         try {
-            System.out.println("set table data()");
+
             List<VendorResponseDto> dtoList = vendorBo.getAll();
             ObservableList<VendorTm> vendorTms= FXCollections.observableArrayList();
             for (VendorResponseDto v:dtoList){
@@ -49,6 +72,7 @@ public class VendorManagementFormController {
                         v.getId(),
                         v.getName(),
                         v.getAddress(),
+                        v.getPhone(),
                         btn
                 ));
                 btn.setOnAction((event->{
@@ -87,17 +111,32 @@ public class VendorManagementFormController {
                         ,txtAddress.getText()));
                if (isSaved){
                    setTableData();
+                   clearFields();
                    new Alert(Alert.AlertType.INFORMATION,"Vendor Saved "+txtName.getText());
                }
             }else {
-                vendorBo.update(new VendorRequestDto(
+               boolean isUpdated= vendorBo.update(new VendorRequestDto(
                         txtName.getText()
                         ,txtContactNumber.getText()
-                        ,txtAddress.getText()),null);
+                        ,txtAddress.getText()),lblId.getText());
+
+               if (isUpdated){
+                   setTableData();
+                   btnSave.setText("Save Vendor");
+                   new Alert(Alert.AlertType.INFORMATION,"Vendor Updated").show();
+                   lblId.setText("");
+                   clearFields();
+               }
             }
         }catch (SQLException|ClassNotFoundException e){
             new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
         }
 
+    }
+    public void clearFields(){
+        txtContactNumber.clear();
+        txtAddress.clear();
+        txtName.clear();
+        lblId.setText("");
     }
 }

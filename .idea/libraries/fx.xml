@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="fx">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$/lib/fx" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+    <jarDirectory url="file://$PROJECT_DIR$/lib/fx" recursive="false" />
+  </library>
+</component>

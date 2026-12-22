@@ -1,8 +1,11 @@
 module POS {
+
     requires javafx.fxml;
     requires javafx.controls;
     requires javafx.graphics;
+
     requires jdk.unsupported.desktop;
+
     requires mysql.connector.j;
     requires java.sql;
     requires jbcrypt;

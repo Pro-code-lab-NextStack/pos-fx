@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane fx:id="context" prefHeight="428.0" prefWidth="470.0" style="-fx-background-color: rgba(156, 136, 255,0.5);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pcl.pos.controller.VendorManagementFormController">
    <children>
       <Label layoutX="229.0" layoutY="14.0" />
@@ -31,5 +30,6 @@
       </TableView>
       <Button fx:id="btnSave" layoutX="316.0" layoutY="109.0" mnemonicParsing="false" onAction="#saveOnAction" prefHeight="26.0" prefWidth="129.0" style="-fx-background-color: #192a56;" text="Save Vendor" textFill="WHITE" />
       <TextField fx:id="txtAddress" layoutX="316.0" layoutY="70.0" prefHeight="26.0" prefWidth="129.0" promptText="Address" />
+      <Label fx:id="lblId" layoutX="38.0" layoutY="113.0" />
    </children>
 </AnchorPane>

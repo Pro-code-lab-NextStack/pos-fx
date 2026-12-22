@@ -55,6 +55,7 @@ public class UserBoImpl implements UserBo {
     @Override
     public ResponseUserDto login(UserRequestDto dto) throws SQLException, ClassNotFoundException {
         User user=isExists(dto.getEmail());
+        System.out.println(dto.getEmail());
 
         if (user!=null){
            if (new PasswordManager().check(dto.getRowPw(),user.getPassword())){
