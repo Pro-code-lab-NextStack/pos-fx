@@ -29,5 +29,10 @@
         </columns>
       </TableView>
       <Button fx:id="btnSave" layoutX="317.0" layoutY="60.0" mnemonicParsing="false" onAction="#saveOnAction" prefHeight="26.0" prefWidth="129.0" style="-fx-background-color: #192a56;" text="Save Category" textFill="WHITE" />
+      <Label fx:id="lblCatId" layoutX="14.0" layoutY="128.0" textFill="#192a56">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

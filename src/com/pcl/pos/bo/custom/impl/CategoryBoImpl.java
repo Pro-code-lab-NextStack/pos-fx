@@ -8,6 +8,8 @@ import com.pcl.pos.dto.response.ResponseCategoryDto;
 import com.pcl.pos.entity.Category;
 
 import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -21,7 +23,7 @@ public class CategoryBoImpl implements CategoryBo {
                        UUID.randomUUID().toString(),
                        dto.getName(),
                        dto.getDescription(),
-                       dto.getCreatedDate()
+                       Timestamp.valueOf(LocalDateTime.now())
                )
        );
 
