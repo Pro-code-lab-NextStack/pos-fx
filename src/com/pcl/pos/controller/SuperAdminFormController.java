@@ -40,4 +40,8 @@ public class SuperAdminFormController {
     public void navigateVendorManagementOnAction(ActionEvent actionEvent) throws IOException {
         setUi("VendorManagementForm");
     }
+
+    public void navigateCategoryManagementOnAction(ActionEvent actionEvent) throws IOException {
+        setUi("CategorrManagementForm");
+    }
 }
